@@ -1,0 +1,26 @@
+# StudyGarage Daily Challenge leaderboard: Cloudflare Workers + D1 (free plan). Setup steps: README.md.
+name = "studygarage-leaderboard"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "studygarage-leaderboard"
+database_id = "PASTE_THE_ID_FROM_wrangler_d1_create_HERE"
+migrations_dir = "migrations"
+
+# Per-IP limits. Mobile networks share IPs, so they are generous. The code still works if these are removed.
+[[ratelimits]]
+name = "LIMIT_POST"
+namespace_id = "1001"
+simple = { limit = 30, period = 60 }
+
+[[ratelimits]]
+name = "LIMIT_GET"
+namespace_id = "1002"
+simple = { limit = 120, period = 60 }
+
+# Every night at 02:00 India time: delete plays and boards older than 3 weeks.
+[triggers]
+crons = ["30 20 * * *"]

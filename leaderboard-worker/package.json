@@ -1,0 +1,9 @@
+{
+  "name": "studygarage-leaderboard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/leaderboard.test.mjs",
+    "deploy": "wrangler deploy"
+  }
+}
